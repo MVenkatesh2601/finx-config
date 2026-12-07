@@ -38,12 +38,6 @@
       "regex": "(?i)INR\\s*(?<amount>[\\d,]+(\\.\\d+)?)\\s?deposited.*X{2,6}(?<last4>\\d{4})\\s?on\\s?(?<date>\\d{2}-[a-z]{3}-\\d{2,4}).*NEFT\\s*Cr-[a-zA-Z0-9]*-(?<merchant>.[^-]*)"
     },
     {
-      "id": "HDFC_BANK_IMPS_CREDIT",
-      "identityType": "BANK",
-      "intent": "CREDIT",
-      "regex": "(?i)(Received|Credited)!?\\s*(INR|Rs)\\.?\\s*(?<amount>[\\d.,]+)\\s*in\\s*HDFC Bank\\s*(Account|Acct|Act|A\\/c)\\s*(xx{1,5})(?<last4>\\d{3,4})\\s*on[:\\s]*(?<date>\\d{2}[-/](\\d{2}|\\D{3})[-/]\\d{2})\\s*For\\s*IMPS\\s*-\\s*(?<merchant>.*?)-\\s*(?<ref>\\d{6,15})"
-    },
-    {
       "id": "ICICI_CC_SPEND",
       "identityType": "CREDIT_CARD",
       "intent": "SWIPE",
@@ -75,6 +69,12 @@
       "regex": "(?i)ICICI Bank (?:Account|Acct|Act)\\s?(XX|X|\\\\*)?(?<last4>\\d{3,4})\\s?debited\\s?with\\s?(?:Rs|INR)\\.?\\s?(?<amount>[\\d.,]+)\\s?on\\s?(?<date>\\d{2}-(\\d{2}|\\D{3})-\\d{2}).*IMPS:(?<ref>\\d+)"
     },
     {
+      "id": "HDFC_BANK_IMPS_CREDIT",
+      "identityType": "BANK",
+      "intent": "CREDIT",
+      "regex": "(?i)(Received|Credited)!?\\s*(INR|Rs)\\.?\\s*(?<amount>[\\d.,]+)\\s*in\\s*HDFC Bank\\s*(Account|Acct|Act|A\\/c)\\s*(xx{1,5})(?<last4>\\d{3,4})\\s*on[:\\s]*(?<date>\\d{2}[-/](\\d{2}|\\D{3})[-/]\\d{2})\\s*For\\s*IMPS\\s*-\\s*(?<merchant>.*?)-\\s*(?<ref>\\d{6,15})"
+    },
+    {
       "id": "PLUXEE_MEAL_CARD_SWIPE",
       "identityType": "CREDIT_CARD",
       "intent": "SWIPE",
@@ -84,7 +84,19 @@
       "id": "GENERIC_BANK_DEBIT_IMPS",
       "identityType": "BANK",
       "intent": "DEBIT",
-      "regex": "(?i)(?:a\\/c|acct|account)\\s*(?:x+)?(?<last4>\\d{3,6}).*?debit:?\\s*rs\\.?\\s?(?<amount>[\\d,]+(?:\\.\\d+)?).*?(?:to\\s(?<merchant>[^.]+))?"
+      "regex": "(?i)Your (?:a\\/c|acct|account)\\s*no.\\s*X{2,}(?<last4>\\d{3,5})\\s*(is\\s)?debited\\sfor\\s*(Rs|INR)(\\s|.)?(?<amount>[\\d.,]+)\\s*on\\s*(?<date>\\d{2}-(\\d{2}|\\D{3})-\\d{2})\\s*.*IMPS.*(?<ref>\\d{5,15})"
+    },
+    {
+      "id": "GENERIC_BANK_CREDIT_IMPS",
+      "identityType": "BANK",
+      "intent": "CREDIT",
+      "regex": "(?i)Your (?:a\\/c|acct|account)\\s*(no)?.?\\s*X{2,}(?<last4>\\d{3,5})\\s*(is\\s)?credited\\s+with\\s+(Rs|INR)(\\s|.)?\\s+(?<amount>[\\d.,]+)\\s*on\\s*(?<date>\\d{2}-(\\d{2}|\\D{3})-\\d{2,4})\\s*.*by\\s+(?<merchant>.*)IMPS.*(?<ref>\\d{5,15})"
+    },
+    {
+      "id": "GENERIC_BANK_AUTO_DEBIT",
+      "identityType": "BANK",
+      "intent": "DEBIT",
+      "regex": "(?i)Your (?:a\\/c|acct|account)\\s*(no)?.?\\s*X{2,}(?<last4>\\d{3,5})\\s*(is\\s)?credited\\s+with\\s+(Rs|INR)(\\s|.)?\\s+(?<amount>[\\d.,]+)\\s*on\\s*(?<date>\\d{2}-(\\d{2}|\\D{3})-\\d{2})\\s*.*by\\s+(?<merchant>.*)IMPS.*(?<ref>\\d{5,15})"
     },
     {
       "id": "CC_PAYMENT_BASIC",
@@ -113,6 +125,12 @@
       "intent": "PAYMENT",
       "systemCategory": "CREDIT_CARD_PAYMENT",
       "regex": "(?i)payment\\s*of\\s*(?:inr|rs)\\.?\\s*(?<amount>[,.\\d]+)\\s*.*(received|credited)\\son\\s*.*(account|acct|acc|ac|a\\/c)\\s*(\\d+)?(x+)?(?<last4>\\d{3,7})\\s*on\\s*(?<date>\\d{1,2}-\\D{3}-\\d{2,4})"
+    },
+    {
+      "id": "IPPB_TRANSFER_OUT",
+      "identityType": "BANK",
+      "intent": "DEBIT",
+      "regex": "(?i)\\btransferred\\s+(?:rs|inr)\\.?\\s*(?<amount>[\\d,]+(?:\\.\\d{1,2})?)\\s+from\\s+ippb\\s+(?:a\\/c)?\\s*x{0,6}(?<last4>\\d{3,4})\\s+to\\s+(?<merchant>[a-z][a-z .&()-]*?)\\s+a\\/c\\s*(?:x{0,6})?\\s*\\d{3,}\\s+on\\s+(?<date>\\d{2}[-/]\\d{2}[-/]\\d{2,4})"
     }
 
   ],
@@ -176,12 +194,12 @@
     {
       "id": "EPFO_PASSBOOK_UPDATE",
       "investmentType": "EPFO",
-      "regex": "passbook balance.*?Rs?\\.?\\s?(?<balance>[\\d,]+).*?Contribution.*?Rs\\s?(?<amount>[\\d,]+).*?due month\\s?(?<period>[A-Za-z0-9-]+)"
+      "regex": "(?i)passbook balance\\s+against\\s+.*\\*{2,}(?<ref>\\d{2,5})\\s+is\\s+Rs\\.?\\s+(?<balance>[\\d.,]+)(\\/-)?\\.?\\s+Contribution.*?Rs\\.?\\s?(?<amount>[\\d.,]+)(?:\\/-)?.*?due month\\s?(?<period>[A-Za-z0-9-]+)"
     },
     {
       "id": "SSY_ACCOUNT_CREDIT",
       "investmentType": "SSY",
-      "regex": "Account No\\.?\\s*(?<ref>[A-Za-z0-9*]+).*?credit.*?Rs?\\.?\\s?(?<amount>[\\d,]+).*?Balance.*?Rs?\\.?\\s?(?<balance>[\\d,]+)"
+      "regex": "(?i)Account No\\.?\\s+X{2,9}(?<ref>\\d{3,12}).*?credit.*?Rs?\\.?\\s?(?<amount>[\\d.,]+)\\s+on\\s+(?<date>\\d{2}-\\d{2}-\\d{2,4}).?\\s+Balance.*?Rs?\\.?\\s?(?<balance>[\\d,]+(.\\d{2})?)"
     }
   ]
 }
