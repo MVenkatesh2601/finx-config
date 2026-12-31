@@ -4,7 +4,7 @@
       "id": "HDFC_CC_SPEND_UPI",
       "identityType": "CREDIT_CARD",
       "intent": "SWIPE",
-      "regex": "Txn Rs\\.?\\s?(?<amount>[\\d,]+(\\.\\d+)?)\\s*On HDFC (Bank )?Card\\s?(?<last4>\\d{4})\\s*At\\s?(?<merchant>[A-Za-z0-9@._-]+)\\sby\\sUPI\\s(?<ref>\\d+)\\s?On\\s?(?<date>\\d{2}-\\d{2})"
+      "regex": "Txn Rs\\.?\\s?(?<amount>[\\d,]+(\\.\\d+)?)\\s*On HDFC (Bank )?Card\\s?(?<last4>\\d{4})\\s*At\\s?(?<merchant>[*A-Za-z0-9@._-]+)\\sby\\sUPI\\s(?<ref>\\d+)\\s?On\\s?(?<date>\\d{2}-\\d{2})"
     },
     {
       "id": "HDFC_BANK_DEBIT_SENT_UPI",
